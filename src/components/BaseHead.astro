@@ -30,7 +30,7 @@ const { title, description } = Astro.props;
     title={SITE_TITLE}
     href={new URL("rss", Astro.site)}
 />
-{MICROPUB_ENDPOINT && <link rel="micropub" href={MICROPUB_ENDPOINT} />}
+<link rel="micropub" href={MICROPUB_ENDPOINT} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->
