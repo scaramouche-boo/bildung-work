@@ -1,5 +1,5 @@
 ---
-title: "30.11 -- On writing stories?"
+title: "On writing stories"
 description: "Perspective and temporality are hugely important to writing in a way that energizes me. It seems like the days of youth where I did not care for it are distant…"
 pubDate: "2026-12-01T14:16:36.210Z"
 tags: []
