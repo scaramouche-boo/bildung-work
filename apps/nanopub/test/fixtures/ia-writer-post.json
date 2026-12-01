@@ -1,0 +1,18 @@
+{
+  "type": [
+    "h-entry"
+  ],
+  "properties": {
+    "name": [
+      "30.11 -- bildung.work v2?"
+    ],
+    "content": [
+      {
+        "html": "<h2>Writings section</h2>\n<p><span class=\"hashtag\">#dev</span></p>\n<blockquote>\n<p>Dear reader, please excuse the roughness of my prose. The editing process is, we surely both agree, extremely important to the quality and brillance of any work. In this busy life, where I am not great at organizing a routine yet, it is complicated for me to, concurrently force myself to publish things, get my work out there and edit it. To me, edition is playful and fun, but an endless pursuit reserved for my most important/pressing works – that is the dossier for my documentaries, roleplaying campaign and various technical endeavor I wish people to rely upon. This blog is, I believe in the most traditional sense of the word, an insight into my mind. In truth, I am so fearful of other’s judgments that with no readership, this endeavor still entirely personal, I am excusing myself for the peculiarity of my creations. This is irrational but I cannot stop thinking about you having a bad time here and wasting your time with an inefficient rendition of my thoughts. Let’s make a deal, if you like something enough to see it refined – that means you feel grumpy at the sorry state of anything here – send me a message and I’ll have it improved promptly ;)</p>\n</blockquote>\n<h2>Publishing techniques</h2>\n<p>Try to use or replicate any of the ‘iA Writer’-supported ways of publishing. It will lower the cost of publishing stuff so much I’ll do it all the time!</p>\n<p>Maybe I could use the tags inside the files to cluster posts together automatically in the ingestion.</p>\n<p><code>launchpad.bildung.work</code></p>\n<p>Kill any connection that is trying to connect without the proper TLS certificate installed which would probably be quite an efficient way of turning down hackers.</p>\n<h2>Unified comment section across YC, Bsky, and the fediverse</h2>\n"
+      }
+    ],
+    "post-status": [
+      "draft"
+    ]
+  }
+}

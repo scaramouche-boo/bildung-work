@@ -1,0 +1,18 @@
+{
+  "type": [
+    "h-entry"
+  ],
+  "properties": {
+    "name": [
+      "01.12 -- Hey claude!?"
+    ],
+    "content": [
+      {
+        "html": "<p>Hey claude!</p>\n<blockquote>\n<p>Thanks for helping me!</p>\n</blockquote>\n<p>We’re making<sup><a href=\"#fn1\" id=\"fnr1\" title=\"see footnote\" class=\"footnote\">1</a></sup></p>\n<pre><code class=\"language-go\">package main \n\nimport &quot;fmt&quot;\n\nfunc main() {\n    return\n}\n</code></pre>\n<table>\n<thead>\n<tr>\n<th style=\"text-align: left\">hello</th>\n<th style=\"text-align: left\">you good?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left\">:DD</td>\n<td style=\"text-align: left\">drink some water</td>\n</tr>\n</tbody>\n</table>\n<ul>\n<li class=\"task-list-item\"><input class=\"task-list-item-checkbox\" disabled=\"\" type=\"checkbox\"> \n<p>take out the trash</p>\n</li>\n<li class=\"task-list-item\"><input class=\"task-list-item-checkbox\" disabled=\"\" type=\"checkbox\"> \n<p>do the dishes</p>\n</li>\n<li class=\"task-list-item\"><input class=\"task-list-item-checkbox\" disabled=\"\" type=\"checkbox\"> \n<p>fold my clothes</p>\n</li>\n<li class=\"task-list-item\"><input class=\"task-list-item-checkbox\" disabled=\"\" type=\"checkbox\"> \n<p>buy new neckties</p>\n<figure>\n<img src=\"http://localhost:8787/media/1796128973799\" alt=\"\" />\n</figure>\n</li>\n</ul>\n\n<div class=\"footnotes\">\n<hr />\n<ol>\n<li id=\"fn1\">\n<p>a lot of progress today <a href=\"#fnr1\" title=\"return to article\" class=\"reversefootnote\">&#8617;&#xFE0E;</a></p>\n</li>\n</ol>\n</div>\n"
+      }
+    ],
+    "post-status": [
+      "draft"
+    ]
+  }
+}

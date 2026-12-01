@@ -1,0 +1,18 @@
+name = "nanopub"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+routes = [{ pattern = "launchpad.bildung.work", custom_domain = true }]
+
+# Workers Logs (dashboard) + `bunx wrangler tail` for live logs.
+[observability]
+enabled = true
+
+[vars]
+GITHUB_REPO = "scaramouche-boo/bildung-work"
+GITHUB_BRANCH = "main"
+CONTENT_DIR = "apps/site/src/content/blog"    # the Astro blog collection (path in the repo)
+MEDIA_DIR = "apps/site/src/assets/media"      # images; Astro optimizes them when referenced from Markdown
+SITE_URL = "https://bildung.work"
+
+# Secrets (not in this file): MICROPUB_TOKEN and GITHUB_TOKEN, kept in .env (gitignored,
+# see .env.example) and uploaded by `bun run deploy` (wrangler deploy --secrets-file .env).

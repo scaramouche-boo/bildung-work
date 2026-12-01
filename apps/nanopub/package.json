@@ -1,0 +1,25 @@
+{
+  "name": "nanopub",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/bun": "^1.4.5",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.170.0"
+  },
+  "private": true,
+  "scripts": {
+    "test": "bun test",
+    "check": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy --secrets-file .env"
+  },
+  "type": "module",
+  "dependencies": {
+    "hast-util-from-html": "^2.1.0",
+    "hast-util-to-mdast": "^10.1.4",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-to-markdown": "^2.2.5"
+  }
+}

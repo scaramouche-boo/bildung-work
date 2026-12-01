@@ -1,26 +1,19 @@
 {
 	"name": "bildung-work",
+	"private": true,
 	"type": "module",
-	"version": "0.0.1",
+	"workspaces": [
+		"apps/*"
+	],
 	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
-		"astro": "astro",
-		"lint": "bunx @biomejs/biome check ."
+		"dev": "bun --filter site dev",
+		"build": "bun --filter site build",
+		"lint": "bun --filter site lint",
+		"test": "bun --filter nanopub test",
+		"check": "bun --filter nanopub check",
+		"deploy": "bun --filter nanopub deploy"
 	},
-	"dependencies": {
-		"@astrojs/markdown-satteri": "0.3.5",
-		"@astrojs/mdx": "7.0.5",
-		"@astrojs/rss": "4.0.19",
-		"@astrojs/sitemap": "3.7.3",
-		"@tailwindcss/typography": "^0.5.19",
-		"@tailwindcss/vite": "^4.2.0",
-		"astro": "7.2.1",
-		"entities": "4",
-		"markdown-it": "^14.1.1",
-		"sanitize-html": "^2.17.1",
-		"sharp": "^0.34.3",
-		"tailwindcss": "^4.2.0"
+	"overrides": {
+		"mdast-util-to-markdown": "^2.2.5"
 	}
 }

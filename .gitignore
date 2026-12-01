@@ -13,9 +13,16 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
+# environment variables / secrets (apps/nanopub/.env holds the Worker secrets)
 .env
 .env.production
+.dev.vars
+
+# wrangler state
+.wrangler/
+
+# requests logged by apps/nanopub/tool/log-server.ts (contain tokens)
+apps/nanopub/tool/requests/
 
 # macOS-specific files
 .DS_Store
