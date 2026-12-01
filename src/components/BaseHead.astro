@@ -1,7 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import { SITE_TITLE } from "../consts";
+import { MICROPUB_ENDPOINT, SITE_TITLE } from "../consts";
 
 interface Props {
     title: string;
@@ -30,6 +30,7 @@ const { title, description } = Astro.props;
     title={SITE_TITLE}
     href={new URL("rss", Astro.site)}
 />
+{MICROPUB_ENDPOINT && <link rel="micropub" href={MICROPUB_ENDPOINT} />}
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->

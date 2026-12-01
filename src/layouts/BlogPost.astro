@@ -10,7 +10,7 @@ import Link from "../assets/link.svg";
 
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, pubDate } = Astro.props;
+const { title, description, pubDate, updatedDate } = Astro.props;
 ---
 
 <html lang="en">
@@ -48,6 +48,13 @@ const { title, description, pubDate } = Astro.props;
                         </ul>
                     </nav>
                     <FormattedDate date={pubDate} />
+                    {
+                        updatedDate && (
+                            <span class="ml-2 opacity-60">
+                                (updated <FormattedDate date={updatedDate} />)
+                            </span>
+                        )
+                    }
                 </header>
                 <section class="prose prose-lg sm:prose-xl">
                     <slot />
