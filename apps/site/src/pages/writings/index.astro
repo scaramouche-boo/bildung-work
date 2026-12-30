@@ -28,7 +28,7 @@ const countLabel = `${count} ${count === 1 ? "file" : "files"}`;
 		>
 			<section
 				aria-label="Index of writings"
-				class="w-full max-w-240 flex flex-col gap-2 md:gap-0 font-mono"
+				class="w-full max-w-240 flex flex-col gap-0 font-mono"
 			>
 				{/* Header line */}
 				<div
@@ -45,13 +45,13 @@ const countLabel = `${count} ${count === 1 ? "file" : "files"}`;
 				/>
 
 				{/* Article rows */}
-				<ol class="list-none p-0 m-0 flex flex-col gap-2 md:gap-0">
+				<ol class="list-none p-0 m-0 flex flex-col gap-1 md:gap-0">
 					{
 						writings.map(({ post, paddedIndex }) => (
 							<li>
 								<a
 									href={`/${post.id}/`}
-									class="group flex items-start md:items-baseline gap-[19.2px] md:gap-0 text-[16px] leading-5.5 md:leading-6 py-0.5 md:py-0"
+									class="group flex items-start md:items-baseline gap-[2ch] md:gap-0 text-[16px] leading-5.5 md:leading-6"
 								>
 									{/* Number */}
 									<span class="text-accent font-semibold shrink-0 md:mr-[2ch]">
@@ -64,11 +64,11 @@ const countLabel = `${count} ${count === 1 ? "file" : "files"}`;
 									</span>
 
 									{/* Mobile stacked title + date / Desktop inline title */}
-									<span class="flex flex-col gap-0.5 md:contents min-w-0 flex-1">
+									<span class="flex flex-col md:contents min-w-0 flex-1">
 										<span class="text-ink group-hover:text-[#f0e9db] group-hover:underline group-hover:underline-offset-4 md:shrink md:min-w-0 md:truncate transition-colors duration-150">
 											{post.data.title}
 										</span>
-										<span class="md:hidden text-[14px] leading-5.5 text-ink-muted">
+										<span class="md:hidden text-[14px] leading-5 text-ink-muted">
 											<FormattedDate date={post.data.pubDate} />
 										</span>
 									</span>
