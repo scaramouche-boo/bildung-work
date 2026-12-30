@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import handsAscii from "../assets/hands-ascii.png";
+import reachingHandAscii from "../assets/reaching-hand-ascii.png";
 
 interface Props {
 	variant: "home" | "reaching-hand";
@@ -15,13 +16,16 @@ const { variant } = Astro.props;
 			aria-hidden="true"
 			class="pointer-events-none select-none fixed inset-0 overflow-hidden bg-canvas md:bg-article isolate"
 		>
-			{/* ASCII shader artwork (already carries 0.9 alpha from Figma export) */}
+			{/* Responsive ASCII shader artwork */}
 			<Image
 				src={handsAscii}
 				alt=""
+				widths={[960, 1280, 1920]}
+				sizes="100vw"
+				quality={75}
 				loading="eager"
 				decoding="async"
-				quality={90}
+				fetchpriority="high"
 				class="w-full h-full object-cover object-[18%_50%] -translate-y-[22%] md:translate-y-0 md:object-center"
 			/>
 
@@ -39,24 +43,17 @@ const { variant } = Astro.props;
 			aria-hidden="true"
 			class="pointer-events-none select-none relative overflow-hidden bg-canvas isolate h-100 -mx-5 w-[calc(100%+2.5rem)] md:h-104 md:w-160 md:max-w-[calc(100%+2rem)] md:ml-auto md:mx-0 md:-mr-8"
 		>
-			{/* Mobile crop: x:-750, y:-350 on 1280x832 */}
+			{/* Single pre-cropped reaching-hand image (covers both mobile & desktop crops) */}
 			<Image
-				src={handsAscii}
+				src={reachingHandAscii}
 				alt=""
+				widths={[640, 960, 1280]}
+				sizes="(max-width: 767px) 100vw, 640px"
+				quality={75}
 				loading="eager"
 				decoding="async"
-				quality={90}
-				class="md:hidden absolute max-w-none w-7xl h-208 -left-187.5 -top-87.5"
-			/>
-
-			{/* Desktop crop: bottom-right quadrant (x:-640, y:-416 on 1280x832) */}
-			<Image
-				src={handsAscii}
-				alt=""
-				loading="eager"
-				decoding="async"
-				quality={90}
-				class="hidden md:block absolute max-w-none w-7xl h-208 -left-160 -top-104"
+				fetchpriority="high"
+				class="absolute max-w-none w-160 h-120.5 -left-27.5 top-0 md:left-0 md:-top-16.5"
 			/>
 
 			{/* Warm sepia multiply tint (#F0CFA0) */}

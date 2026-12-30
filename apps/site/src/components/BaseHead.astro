@@ -57,27 +57,26 @@ const { title, description } = Astro.props;
 
 <ClientRouter />
 
-<script>
-	import { navigate } from "astro:transitions/client";
+<script is:inline>
+	(() => {
+		if (window.__bildungNavInit) return;
+		window.__bildungNavInit = true;
 
-	function normalizePath(pathname: string): string {
-		const trimmed = pathname.replace(/\/+$/, "");
-		return trimmed === "" ? "/" : trimmed;
-	}
+		function normalizePath(pathname) {
+			const trimmed = pathname.replace(/\/+$/, "");
+			return trimmed === "" ? "/" : trimmed;
+		}
 
-	function isArticlePath(pathname: string): boolean {
-		const p = normalizePath(pathname);
-		return p !== "/" && p !== "/writings" && p !== "/rss";
-	}
+		function isArticlePath(pathname) {
+			const p = normalizePath(pathname);
+			return p !== "/" && p !== "/writings" && p !== "/rss";
+		}
 
-	if (!(window as unknown as { __bildungNavInit?: boolean }).__bildungNavInit) {
-		(window as unknown as { __bildungNavInit?: boolean }).__bildungNavInit = true;
 		let pendingTransition = "default";
 
 		document.addEventListener("astro:before-preparation", (event) => {
-			const e = event as Event & { from: URL; to: URL };
-			const from = normalizePath(e.from.pathname);
-			const to = normalizePath(e.to.pathname);
+			const from = normalizePath(event.from.pathname);
+			const to = normalizePath(event.to.pathname);
 
 			let kind = "default";
 			if (isArticlePath(to) && !isArticlePath(from)) {
@@ -93,14 +92,14 @@ const { title, description } = Astro.props;
 		});
 
 		document.addEventListener("astro:before-swap", (event) => {
-			const e = event as Event & { newDocument: Document };
-			e.newDocument.documentElement.dataset.navTransition = pendingTransition;
+			event.newDocument.documentElement.dataset.navTransition =
+				pendingTransition;
 		});
 
 		// Terminal-style [1]-[4] keyboard shortcuts matching the numbered nav
 		document.addEventListener("keydown", (event) => {
 			if (event.metaKey || event.ctrlKey || event.altKey) return;
-			const target = event.target as HTMLElement | null;
+			const target = event.target;
 			if (
 				target &&
 				(target.tagName === "INPUT" ||
@@ -110,11 +109,11 @@ const { title, description } = Astro.props;
 				return;
 			}
 
-			const routes: Record<string, { href: string; external?: boolean }> = {
-				"1": { href: "/writings/" },
-				"2": { href: "/about/" },
-				"3": { href: "https://github.com/scaramouche-boo", external: true },
-				"4": { href: "/rss", external: true },
+			const routes = {
+				1: { href: "/writings/" },
+				2: { href: "/about/" },
+				3: { href: "https://github.com/scaramouche-boo", external: true },
+				4: { href: "/rss", external: true },
 			};
 
 			const dest = routes[event.key];
@@ -122,9 +121,27 @@ const { title, description } = Astro.props;
 
 			if (dest.external) {
 				window.location.href = dest.href;
-			} else if (normalizePath(window.location.pathname) !== normalizePath(dest.href)) {
-				navigate(dest.href);
+				return;
 			}
+
+			if (
+				normalizePath(window.location.pathname) === normalizePath(dest.href)
+			) {
+				return;
+			}
+
+			const existing = document.querySelector(`a[href="${dest.href}"]`);
+			if (existing) {
+				existing.click();
+				return;
+			}
+
+			const a = document.createElement("a");
+			a.href = dest.href;
+			a.style.display = "none";
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
 		});
-	}
+	})();
 </script>
