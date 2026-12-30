@@ -1,66 +1,114 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import Header from "../components/Header.astro";
+import Navbar from "../components/Navbar.astro";
+import type { PublishedPostData } from "../lib/posts";
 
-import Back from "../assets/back.svg";
-import Link from "../assets/link.svg";
+interface Props extends PublishedPostData {
+	isAbout?: boolean;
+	paddedIndex?: string;
+	paddedTotal?: string;
+}
 
-type Props = CollectionEntry<"blog">["data"];
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	isAbout = false,
+	paddedIndex,
+	paddedTotal,
+} = Astro.props;
 
-const { title, description, pubDate, updatedDate } = Astro.props;
+const backHref = "/writings/";
+const backLabel = "writings";
+const counterText =
+	paddedIndex && paddedTotal ? `[${paddedIndex}/${paddedTotal}]` : null;
+
+function dateKey(d: Date): string {
+	return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+const showUpdated =
+	Boolean(updatedDate) &&
+	dateKey(updatedDate as Date) !== dateKey(pubDate);
 ---
 
+<!doctype html>
 <html lang="en">
-    <head>
-        <BaseHead title={title} description={description} />
-    </head>
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body class="min-h-svh flex flex-col bg-article text-ink overflow-x-clip">
+		<Navbar active={isAbout ? "about" : "writings"} />
 
-    <body class="min-h-dvh flex flex-col px-4">
-        <Header />
-        <main class="flex-1 w-full overflow-hidden">
-            <article>
-                <header class="flex items-center pb-5 max-sm:text-[18px]">
-                    <nav>
-                        <ul class="header-links">
-                            <li>
-                                <a
-                                    id="go-home"
-                                    class="underline flex items-center gap-2"
-                                    href="/"
-                                >
-                                    <Back />
-                                    go home
-                                </a>
-                            </li>
-                            <li>
-                                <a
-                                    id="permalink"
-                                    class="underline flex items-center gap-2"
-                                    href={Astro.url.pathname}
-                                >
-                                    <Link />
-                                    permalink
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                    <FormattedDate date={pubDate} />
-                    {
-                        updatedDate && (
-                            <span class="ml-2 opacity-60">
-                                (updated <FormattedDate date={updatedDate} />)
-                            </span>
-                        )
-                    }
-                </header>
-                <section class="prose prose-lg sm:prose-xl">
-                    <slot />
-                </section>
-            </article>
-        </main>
-        <Footer spacer />
-    </body>
+		<main
+			transition:name="page-surface"
+			class="flex-1 w-full px-5 md:px-8 pb-14 md:pb-20"
+		>
+			{/* Back bar: <- writings ======= [01/03] */}
+			<div
+				class="h-11 flex items-center gap-[1ch] font-mono text-[14px] leading-5.5 md:text-[15px]"
+			>
+				<a
+					href={backHref}
+					class="group inline-flex items-baseline gap-1 text-accent font-semibold shrink-0 hover:underline hover:underline-offset-4"
+				>
+					<span
+						aria-hidden="true"
+						class="inline-block transition-transform duration-150 group-hover:-translate-x-0.5"
+					>
+						&lt;-
+					</span>
+					<span>{backLabel}</span>
+				</a>
+
+				<div aria-hidden="true" class="ascii-rule flex-1 min-w-0" />
+
+				{
+					counterText && (
+						<span class="text-ink-muted shrink-0 select-none">
+							{counterText}
+						</span>
+					)
+				}
+			</div>
+
+			{/* Article prose column (x: 240, max-w: 736 on desktop) */}
+			<article class="mt-7 md:mt-10 lg:pl-60">
+				<div class="w-full max-w-184">
+					<header class="flex flex-col gap-4 md:gap-4.5">
+						<h1
+							class="font-display text-ink text-[32px] leading-9 md:text-[56px] md:leading-15.5 m-0"
+						>
+							{title}
+						</h1>
+						<p
+							class="m-0 font-mono text-[14px] leading-5.5 md:text-[15px] text-ink-muted"
+						>
+							<FormattedDate date={pubDate} />
+							{
+								showUpdated && updatedDate && (
+									<span class="ml-2 opacity-80">
+										(updated <FormattedDate date={updatedDate} />)
+									</span>
+								)
+							}
+						</p>
+					</header>
+
+					<section class="zine-prose mt-4 md:mt-4.5">
+						<slot />
+					</section>
+
+					<p
+						aria-hidden="true"
+						class="mt-10 md:mt-12 mb-0 font-mono text-[16px] leading-6.5 md:text-[17px] md:leading-7 text-ink-muted select-none"
+					>
+						EOF
+					</p>
+				</div>
+			</article>
+		</main>
+	</body>
 </html>

@@ -1,20 +1,55 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import BlogPost from "../layouts/BlogPost.astro";
+import {
+	getPublishedEntries,
+	getWritings,
+	type PublishedPost,
+} from "../lib/posts";
+
+interface Props {
+	post: PublishedPost;
+	isAbout: boolean;
+	paddedIndex?: string;
+	paddedTotal?: string;
+}
 
 export async function getStaticPaths() {
-    const posts = await getCollection("blog");
-    return posts.map((post) => ({
-        params: { slug: post.id },
-        props: post,
-    }));
-}
-type Props = CollectionEntry<"blog">;
+	const [entries, writings] = await Promise.all([
+		getPublishedEntries(),
+		getWritings(),
+	]);
 
-const post = Astro.props;
+	const writingMeta = new Map(
+		writings.map((w) => [
+			w.post.id,
+			{ paddedIndex: w.paddedIndex, paddedTotal: w.paddedTotal },
+		]),
+	);
+
+	return entries.map((post) => {
+		const meta = writingMeta.get(post.id);
+		return {
+			params: { slug: post.id },
+			props: {
+				post,
+				isAbout: post.id === "about",
+				paddedIndex: meta?.paddedIndex,
+				paddedTotal: meta?.paddedTotal,
+			},
+		};
+	});
+}
+
+const { post, isAbout, paddedIndex, paddedTotal } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
-    <Content />
+<BlogPost
+	{...post.data}
+	isAbout={isAbout}
+	paddedIndex={paddedIndex}
+	paddedTotal={paddedTotal}
+>
+	<Content />
 </BlogPost>

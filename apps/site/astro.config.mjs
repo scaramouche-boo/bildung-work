@@ -45,6 +45,15 @@ export default defineConfig({
       subsets: ["latin"],
       fallbacks: ["monospace"],
     },
+    {
+      provider: fontProviders.google(),
+      name: "Special Gothic Expanded One",
+      cssVariable: "--font-special-gothic",
+      weights: [400],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["sans-serif"],
+    },
   ],
 
   vite: {

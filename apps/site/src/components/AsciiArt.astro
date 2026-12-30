@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import handsAscii from "../assets/hands-ascii.png";
+
+interface Props {
+	variant: "home" | "reaching-hand";
+}
+
+const { variant } = Astro.props;
+---
+
+{
+	variant === "home" ? (
+		<div
+			aria-hidden="true"
+			class="pointer-events-none select-none fixed inset-0 overflow-hidden bg-canvas md:bg-article isolate"
+		>
+			{/* ASCII shader artwork (already carries 0.9 alpha from Figma export) */}
+			<Image
+				src={handsAscii}
+				alt=""
+				loading="eager"
+				decoding="async"
+				quality={90}
+				class="w-full h-full object-cover object-[18%_50%] -translate-y-[22%] md:translate-y-0 md:object-center"
+			/>
+
+			{/* Warm sepia multiply tint (#F0CFA0) */}
+			<div class="absolute inset-0 bg-tint mix-blend-multiply" />
+
+			{/* Desktop diagonal corner shade */}
+			<div
+				class="hidden md:block absolute inset-0"
+				style="background: linear-gradient(147deg, rgb(18 14 4 / 0) 0%, rgb(18 14 4 / 0) 68%, rgb(18 14 4 / 0.7) 100%);"
+			/>
+		</div>
+	) : (
+		<div
+			aria-hidden="true"
+			class="pointer-events-none select-none relative overflow-hidden bg-canvas isolate h-100 -mx-5 w-[calc(100%+2.5rem)] md:h-104 md:w-160 md:max-w-[calc(100%+2rem)] md:ml-auto md:mx-0 md:-mr-8"
+		>
+			{/* Mobile crop: x:-750, y:-350 on 1280x832 */}
+			<Image
+				src={handsAscii}
+				alt=""
+				loading="eager"
+				decoding="async"
+				quality={90}
+				class="md:hidden absolute max-w-none w-7xl h-208 -left-187.5 -top-87.5"
+			/>
+
+			{/* Desktop crop: bottom-right quadrant (x:-640, y:-416 on 1280x832) */}
+			<Image
+				src={handsAscii}
+				alt=""
+				loading="eager"
+				decoding="async"
+				quality={90}
+				class="hidden md:block absolute max-w-none w-7xl h-208 -left-160 -top-104"
+			/>
+
+			{/* Warm sepia multiply tint (#F0CFA0) */}
+			<div class="absolute inset-0 bg-tint mix-blend-multiply" />
+
+			{/* Desktop subtle corner shade */}
+			<div
+				class="hidden md:block absolute -left-160 -top-104 w-7xl h-208"
+				style="background: linear-gradient(147deg, rgb(18 14 4 / 0) 0%, rgb(18 14 4 / 0) 68%, rgb(18 14 4 / 0.7) 100%);"
+			/>
+
+			{/* Top 140px fade into #0C0A07 canvas */}
+			<div
+				class="absolute inset-x-0 top-0 h-35"
+				style="background: linear-gradient(180deg, rgb(12 10 7 / 1) 0%, rgb(12 10 7 / 0) 100%);"
+			/>
+
+			{/* Subtle left feather on desktop so the crop blends seamlessly into #0C0A07 */}
+			<div
+				class="hidden md:block absolute inset-y-0 left-0 w-16"
+				style="background: linear-gradient(90deg, rgb(12 10 7 / 1) 0%, rgb(12 10 7 / 0) 100%);"
+			/>
+		</div>
+	)
+}

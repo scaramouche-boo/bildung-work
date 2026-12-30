@@ -1,0 +1,83 @@
+---
+import { GITHUB_URL } from "../consts";
+import Logo from "./Logo.astro";
+
+interface Props {
+	active?: "writings" | "about";
+}
+
+const { active } = Astro.props;
+
+const links = [
+	{ num: "1", label: "writings", href: "/writings/", key: "writings" as const },
+	{ num: "2", label: "about", href: "/about/", key: "about" as const },
+	{
+		num: "3",
+		label: "github",
+		href: GITHUB_URL,
+		external: true,
+	},
+	{ num: "4", label: "rss", href: "/rss", external: true },
+];
+---
+
+<header
+	transition:name="site-navbar"
+	transition:animate="none"
+	class="w-full px-5 md:px-8 pt-4"
+>
+	<nav
+		aria-label="Primary"
+		class="h-11 flex items-center justify-between gap-4"
+	>
+		<a
+			href="/"
+			aria-label="BILDUNG.WORK — Home"
+			class="group inline-flex items-center gap-2.5 text-accent shrink-0"
+		>
+			<Logo
+				aria-hidden="true"
+				class="w-7 h-5.75 md:w-5 md:h-4 transition-transform duration-200 group-hover:scale-105"
+			/>
+			<span
+				class="hidden md:inline font-display text-[24px] leading-none tracking-normal text-accent"
+			>
+				BILDUNG.WORK
+			</span>
+		</a>
+
+		<ul
+			class="flex items-center gap-4 md:gap-[28.8px] list-none p-0 m-0 font-mono text-[14px] leading-5.5 md:text-[16px] md:leading-6"
+		>
+			{
+				links.map((item) => {
+					const isActive = item.key && active === item.key;
+					return (
+						<li>
+							<a
+								href={item.href}
+								rel={item.external ? "noopener noreferrer" : undefined}
+								aria-current={isActive ? "page" : undefined}
+								class="inline-flex items-baseline group"
+							>
+								<span class="hidden md:inline text-ink-muted font-normal mr-[1ch] select-none">
+									[{item.num}]
+								</span>
+								<span
+									class:list={[
+										"font-semibold transition-colors duration-150",
+										isActive
+											? "text-ink underline underline-offset-4"
+											: "text-accent group-hover:underline group-hover:underline-offset-4",
+									]}
+								>
+									{item.label}
+								</span>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</nav>
+</header>

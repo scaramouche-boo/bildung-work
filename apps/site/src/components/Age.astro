@@ -3,21 +3,27 @@ const birthday = new Date(2007, 2, 27);
 const today = new Date();
 let age = today.getFullYear() - birthday.getFullYear();
 const hasHadBirthday =
-    today.getMonth() > birthday.getMonth() ||
-    (today.getMonth() === birthday.getMonth() &&
-        today.getDate() >= birthday.getDate());
+	today.getMonth() > birthday.getMonth() ||
+	(today.getMonth() === birthday.getMonth() &&
+		today.getDate() >= birthday.getDate());
 if (!hasHadBirthday) age--;
 ---
 
 <span id="age" style="display:contents">{age}</span>
 <script>
-    const birthday = new Date(2007, 2, 27);
-    const today = new Date();
-    let age = today.getFullYear() - birthday.getFullYear();
-    const hasHadBirthday =
-        today.getMonth() > birthday.getMonth() ||
-        (today.getMonth() === birthday.getMonth() &&
-            today.getDate() >= birthday.getDate());
-    if (!hasHadBirthday) age--;
-    document.getElementById("age")!.textContent = String(age);
+	function updateAge() {
+		const el = document.getElementById("age");
+		if (!el) return;
+		const birthday = new Date(2007, 2, 27);
+		const today = new Date();
+		let age = today.getFullYear() - birthday.getFullYear();
+		const hasHadBirthday =
+			today.getMonth() > birthday.getMonth() ||
+			(today.getMonth() === birthday.getMonth() &&
+				today.getDate() >= birthday.getDate());
+		if (!hasHadBirthday) age--;
+		el.textContent = String(age);
+	}
+	updateAge();
+	document.addEventListener("astro:page-load", updateAge);
 </script>

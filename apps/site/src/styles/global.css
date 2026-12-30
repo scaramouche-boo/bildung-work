@@ -5,105 +5,404 @@
    <Font> components in BaseHead.astro. Families are configured in astro.config.mjs. */
 
 @theme {
-    --font-sans: var(--font-inter);
-    --font-mono: var(--font-geist-mono);
-    --color-primary: #120E04;
-    --color-primary-text: #BEB7A8;
+	--font-display: var(--font-special-gothic), sans-serif;
+	--font-mono: var(--font-geist-mono), monospace;
+	--font-sans: var(--font-inter), sans-serif;
+
+	--color-canvas: #0c0a07;
+	--color-article: #120e04;
+	--color-accent: #be6200;
+	--color-ink: #beb7a8;
+	--color-ink-muted: rgb(190 183 168 / 0.6);
+	--color-ink-faint: rgb(190 183 168 / 0.3);
+	--color-tint: #f0cfa0;
 }
 
-body {
-    background-color: var(--color-primary);
-    color: var(--color-primary-text);
-    font-size: 1.25rem;
-    font-feature-settings: 'zero' 1;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+@layer base {
+	html {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-mono);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body {
+		margin: 0;
+		font-family: var(--font-mono);
+		color: var(--color-ink);
+	}
+
+	::selection {
+		background-color: rgb(190 98 0 / 0.35);
+		color: #f4efe6;
+	}
+
+	a:focus-visible {
+		outline: 1px solid var(--color-accent);
+		outline-offset: 3px;
+	}
 }
 
-.prose :where(p, ul, ol, pre, blockquote, h2, h3, h4, hr):not(:first-child) {
-    margin-top: 0.8em;
+/* Repeating monospace ASCII dividers & dot leaders */
+.ascii-rule {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	color: var(--color-ink-faint);
+	user-select: none;
+	line-height: inherit;
 }
 
-.prose :where(p, ul, ol, pre, blockquote):not(:last-child) {
-    margin-bottom: 0.8em;
+.ascii-rule::before {
+	content: "====================================================================================================================================================================================================================";
 }
 
-/* headings sit closer to the text they introduce than to the text above */
-.prose :where(h2, h3, h4):not(:first-child) {
-    margin-top: 1.6em;
+.ascii-dots {
+	flex: 1 1 0%;
+	min-width: 2ch;
+	overflow: hidden;
+	white-space: nowrap;
+	color: var(--color-ink-faint);
+	user-select: none;
+	transition: color 150ms ease;
 }
 
-.prose :where(h2, h3, h4) {
-    margin-bottom: 0.4em;
+.ascii-dots::before {
+	content: "....................................................................................................................................................................................................................";
 }
 
-.prose a[data-footnote-ref]::before {
-    content: "[";
+/* Zine article prose styling — matches Zine / Phone & Desktop / Article */
+.zine-prose {
+	font-family: var(--font-mono);
+	font-size: 16px;
+	line-height: 26px;
+	color: var(--color-ink);
+	counter-reset: zine-section;
 }
 
-.prose a[data-footnote-ref]::after {
-    content: "]";
+@media (min-width: 768px) {
+	.zine-prose {
+		font-size: 17px;
+		line-height: 28px;
+	}
 }
 
-.prose {
-    max-width: 55ch;
-    line-height: 1.6;
-
-    --tw-prose-body: var(--color-primary-text);
-    --tw-prose-headings: var(--color-primary-text);
-    --tw-prose-links: var(--color-primary-text);
-    --tw-prose-bold: var(--color-primary-text);
-    --tw-prose-code: var(--color-primary-text);
-    --tw-prose-quotes: var(--color-primary-text);
-    --tw-prose-counters: var(--color-primary-text);
-    --tw-prose-bullets: var(--color-primary-text);
-    --tw-prose-hr: var(--color-primary-text);
-    --tw-prose-pre-bg: inherit;
+.zine-prose > :first-child {
+	margin-top: 0;
 }
 
-.header-links {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.zine-prose p {
+	margin-top: 12px;
+	margin-bottom: 0;
 }
 
-.header-links li {
-    display: flex;
-    align-items: center;
+@media (min-width: 768px) {
+	.zine-prose p {
+		margin-top: 14px;
+	}
 }
 
-.header-links li::after {
-    content: "|";
-    margin-inline: 0.5em;
+.zine-prose a {
+	color: var(--color-ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	text-decoration-color: rgb(190 183 168 / 0.7);
+	transition:
+		color 150ms ease,
+		text-decoration-color 150ms ease;
 }
 
-.prose pre {
-    overflow-x: auto;
-    tab-size: 8;
-    padding-inline-start: 0.5em;
+.zine-prose a:hover {
+	color: var(--color-accent);
+	text-decoration-color: var(--color-accent);
 }
 
-.prose pre code {
-    counter-reset: line;
+.zine-prose strong {
+	font-weight: 600;
+	color: #d6cfc0;
 }
 
-.prose pre code > .line::before {
-    counter-increment: line;
-    content: counter(line);
-    display: inline-block;
-    width: 2ch;
-    margin-right: 3ch;
-    text-align: right;
-    opacity: 0.4;
+.zine-prose em {
+	font-style: italic;
 }
 
-.prose .footnotes ol {
-    list-style-position: inside;
-    padding: 0;
+.zine-prose :where(h2, h3) {
+	position: relative;
+	padding-left: 8ch;
+	margin-top: 32px;
+	margin-bottom: 12px;
+	font-size: inherit;
+	line-height: inherit;
+	font-weight: 600;
+	color: var(--color-ink);
+	counter-increment: zine-section;
 }
 
-.prose .footnotes ol p {
-    display: inline;
+@media (min-width: 768px) {
+	.zine-prose :where(h2, h3) {
+		margin-top: 40px;
+		margin-bottom: 14px;
+	}
+}
+
+.zine-prose :where(h2, h3)::before {
+	content: "--[ " counter(zine-section) " -";
+	position: absolute;
+	left: 0;
+	top: 0;
+	color: var(--color-accent);
+	font-weight: 600;
+}
+
+.zine-prose h4 {
+	margin-top: 24px;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+
+.zine-prose :where(ul, ol) {
+	list-style: none;
+	padding: 0;
+	margin-top: 16px;
+	margin-bottom: 16px;
+	counter-reset: zine-item;
+}
+
+.zine-prose :where(ul, ol) > li {
+	position: relative;
+	padding-left: 4.2ch;
+	counter-increment: zine-item;
+}
+
+.zine-prose :where(ul, ol) > li + li {
+	margin-top: 10px;
+}
+
+.zine-prose :where(ul, ol) > li::before {
+	content: "[" counter(zine-item) "]";
+	position: absolute;
+	left: 0;
+	top: 0;
+	color: var(--color-accent);
+	font-weight: 400;
+}
+
+.zine-prose :where(ul, ol) > li > p:first-child {
+	margin-top: 0;
+}
+
+.zine-prose blockquote {
+	margin: 20px 0;
+	padding-left: 2ch;
+	border-left: 2px solid var(--color-accent);
+	color: var(--color-ink-muted);
+}
+
+.zine-prose hr {
+	border: 0;
+	margin: 28px 0;
+	height: 1px;
+	background: var(--color-ink-faint);
+}
+
+.zine-prose code:not(pre code) {
+	font-family: var(--font-mono);
+	font-size: 0.92em;
+	padding: 0.1em 0.35em;
+	background-color: rgb(190 183 168 / 0.08);
+	border-radius: 2px;
+}
+
+.zine-prose pre {
+	margin: 20px 0;
+	overflow-x: auto;
+	tab-size: 4;
+	padding: 14px 16px;
+	background-color: rgb(12 10 7 / 0.75);
+	border: 1px solid rgb(190 183 168 / 0.14);
+	font-size: 0.9em;
+	line-height: 1.55;
+}
+
+.zine-prose pre code {
+	counter-reset: line;
+	background: transparent;
+	padding: 0;
+}
+
+.zine-prose pre code > .line::before {
+	counter-increment: line;
+	content: counter(line);
+	display: inline-block;
+	width: 2ch;
+	margin-right: 2.5ch;
+	text-align: right;
+	opacity: 0.4;
+}
+
+.zine-prose img {
+	max-width: 100%;
+	height: auto;
+	margin: 24px 0;
+}
+
+.zine-prose a[data-footnote-ref]::before {
+	content: "[";
+}
+
+.zine-prose a[data-footnote-ref]::after {
+	content: "]";
+}
+
+.zine-prose .footnotes {
+	margin-top: 40px;
+	padding-top: 20px;
+	border-top: 1px solid var(--color-ink-faint);
+	font-size: 0.9em;
+	color: var(--color-ink-muted);
+}
+
+.zine-prose .footnotes h2 {
+	padding-left: 0;
+	margin-top: 0;
+	margin-bottom: 12px;
+	color: var(--color-ink-muted);
+	counter-increment: none;
+}
+
+.zine-prose .footnotes h2::before {
+	content: none;
+}
+
+.zine-prose .footnotes ol p {
+	display: inline;
+}
+
+/* ============================================================================
+   View Transitions — Article slides towards the reader on open, retreats back
+   ============================================================================ */
+
+::view-transition-group(site-navbar) {
+	z-index: 50;
+	animation-duration: 240ms;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 320ms;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Default subtle transition (e.g. Home <-> Writings / About) */
+::view-transition-old(page-surface) {
+	animation: zine-fade-out 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(page-surface) {
+	animation: zine-fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Clicking an article: list recedes, article slides & approaches towards reader */
+html[data-nav-transition="to-article"]::view-transition-group(page-surface) {
+	perspective: 1200px;
+}
+
+html[data-nav-transition="to-article"]::view-transition-old(page-surface) {
+	transform-origin: center top;
+	animation: zine-recede-out 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-nav-transition="to-article"]::view-transition-new(page-surface) {
+	transform-origin: center top;
+	animation: zine-slide-towards-reader 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Returning from an article back to writings / home */
+html[data-nav-transition="from-article"]::view-transition-group(page-surface) {
+	perspective: 1200px;
+}
+
+html[data-nav-transition="from-article"]::view-transition-old(page-surface) {
+	transform-origin: center top;
+	animation: zine-slide-away-from-reader 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-nav-transition="from-article"]::view-transition-new(page-surface) {
+	transform-origin: center top;
+	animation: zine-recede-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zine-slide-towards-reader {
+	from {
+		opacity: 0;
+		transform: translate3d(44px, 16px, 0) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+@keyframes zine-recede-out {
+	from {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translate3d(-24px, -6px, 0) scale(0.96);
+	}
+}
+
+@keyframes zine-slide-away-from-reader {
+	from {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translate3d(48px, 16px, 0) scale(0.93);
+	}
+}
+
+@keyframes zine-recede-in {
+	from {
+		opacity: 0;
+		transform: translate3d(-24px, -6px, 0) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+@keyframes zine-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes zine-fade-in {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 10px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation-duration: 0.01ms !important;
+	}
 }

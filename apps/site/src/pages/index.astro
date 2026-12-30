@@ -1,48 +1,75 @@
 ---
-import { getCollection } from "astro:content";
+import AsciiArt from "../components/AsciiArt.astro";
 import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
-import FormattedDate from "../components/FormattedDate.astro";
-import Header from "../components/Header.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import Logo from "../components/Logo.astro";
+import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 
-const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const navItems = [
+	{ num: "1", label: "writings", href: "/writings/" },
+	{ num: "2", label: "about", href: "/about/" },
+	{
+		num: "3",
+		label: "github",
+		href: GITHUB_URL,
+		external: true,
+	},
+	{ num: "4", label: "rss", href: "/rss", external: true },
+];
 ---
 
 <!doctype html>
 <html lang="en">
-    <head>
-        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    </head>
-    <body class="min-h-dvh flex flex-col px-4">
-        <Header />
-        <main class="flex-1">
-            <section>
-                <ul>
-                    {
-                        posts.map((post) => (
-                            <li>
-                                <a
-                                    class="flex gap-2 hover:underline"
-                                    href={`/${post.id}/`}
-                                >
-                                    <p>
-                                        <FormattedDate
-                                            date={post.data.pubDate}
-                                        />
-                                    </p>
-                                    <h2 class="font-regular text-[20px]">
-                                        {post.data.title}
-                                    </h2>
-                                </a>
-                            </li>
-                        ))
-                    }
-                </ul>
-            </section>
-        </main>
-        <Footer />
-    </body>
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body
+		class="min-h-svh relative overflow-hidden bg-canvas md:bg-article text-ink"
+	>
+		<AsciiArt variant="home" />
+
+		<main
+			transition:name="page-surface"
+			class="relative z-10 min-h-svh flex flex-col justify-between px-5 pt-5 pb-9 md:px-8 md:pt-5.5 md:pb-8"
+		>
+			<header
+				class="flex items-center justify-center md:justify-start gap-2.5 md:gap-3"
+			>
+				<Logo
+					role="img"
+					aria-label="Bildung logo"
+					class="text-accent w-7 h-5.75 md:w-13 md:h-10.5 shrink-0"
+				/>
+				<h1
+					class="font-display text-accent text-[clamp(26px,8.2vw,34.4px)] md:text-[64px] leading-none tracking-normal m-0"
+				>
+					BILDUNG.WORK
+				</h1>
+			</header>
+
+			<nav aria-label="Primary" class="self-start">
+				<ul
+					class="list-none p-0 m-0 flex flex-col md:bg-canvas md:px-1 font-mono text-[18px] leading-11 md:text-[16px] md:leading-7"
+				>
+					{
+						navItems.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									rel={item.external ? "noopener noreferrer" : undefined}
+									class="group inline-flex items-baseline"
+								>
+									<span class="text-ink-muted font-normal mr-[1ch] select-none">
+										[{item.num}]
+									</span>
+									<span class="text-accent font-semibold group-hover:underline group-hover:underline-offset-4">
+										{item.label}
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</main>
+	</body>
 </html>

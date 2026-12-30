@@ -1,0 +1,108 @@
+---
+import AsciiArt from "../../components/AsciiArt.astro";
+import BaseHead from "../../components/BaseHead.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import Navbar from "../../components/Navbar.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
+import { getWritings } from "../../lib/posts";
+
+const writings = await getWritings();
+const count = writings.length;
+const countLabel = `${count} ${count === 1 ? "file" : "files"}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Writings — ${SITE_TITLE}`}
+			description={SITE_DESCRIPTION}
+		/>
+	</head>
+	<body class="min-h-svh flex flex-col bg-canvas text-ink overflow-x-clip">
+		<Navbar active="writings" />
+
+		<main
+			transition:name="page-surface"
+			class="flex-1 flex flex-col px-5 md:px-8 pt-5"
+		>
+			<section
+				aria-label="Index of writings"
+				class="w-full max-w-240 flex flex-col gap-2 md:gap-0 font-mono"
+			>
+				{/* Header line */}
+				<div
+					class="flex items-baseline justify-between gap-4 text-[14px] leading-5.5 md:text-[16px] md:leading-6 text-ink-muted"
+				>
+					<span>index of ~/writings</span>
+					<span class="shrink-0">{countLabel}</span>
+				</div>
+
+				{/* Top === divider */}
+				<div
+					aria-hidden="true"
+					class="ascii-rule text-[14px] leading-5.5 md:text-[16px] md:leading-6"
+				/>
+
+				{/* Article rows */}
+				<ol class="list-none p-0 m-0 flex flex-col gap-2 md:gap-0">
+					{
+						writings.map(({ post, paddedIndex }) => (
+							<li>
+								<a
+									href={`/${post.id}/`}
+									class="group flex items-start md:items-baseline gap-[19.2px] md:gap-0 text-[16px] leading-5.5 md:leading-6 py-0.5 md:py-0"
+								>
+									{/* Number */}
+									<span class="text-accent font-semibold shrink-0 md:mr-[2ch]">
+										{paddedIndex}
+									</span>
+
+									{/* Desktop date */}
+									<span class="hidden md:inline text-ink-muted shrink-0 mr-[2ch]">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+
+									{/* Mobile stacked title + date / Desktop inline title */}
+									<span class="flex flex-col gap-0.5 md:contents min-w-0 flex-1">
+										<span class="text-ink group-hover:text-[#f0e9db] group-hover:underline group-hover:underline-offset-4 md:shrink md:min-w-0 md:truncate transition-colors duration-150">
+											{post.data.title}
+										</span>
+										<span class="md:hidden text-[14px] leading-5.5 text-ink-muted">
+											<FormattedDate date={post.data.pubDate} />
+										</span>
+									</span>
+
+									{/* Desktop dot leader */}
+									<span
+										aria-hidden="true"
+										class="hidden md:block ascii-dots mx-[1ch] group-hover:text-ink-muted"
+									/>
+
+									{/* Desktop arrow */}
+									<span
+										aria-hidden="true"
+										class="hidden md:inline text-accent font-semibold shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+									>
+										-&gt;
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ol>
+
+				{/* Bottom === divider */}
+				<div
+					aria-hidden="true"
+					class="ascii-rule text-[14px] leading-5.5 md:text-[16px] md:leading-6"
+				/>
+			</section>
+
+			{/* Option A: In-flow bottom art — pinned to bottom when short, pushed below list when long */}
+			<div class="mt-auto pt-6">
+				<AsciiArt variant="reaching-hand" />
+			</div>
+		</main>
+	</body>
+</html>
